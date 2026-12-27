@@ -4,12 +4,23 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#FFFFFF"/>
-<meta name="description" content="CozyDesk — an immersive desk world for focus and relaxation. Build your own desk with sticky notes, a Pomodoro timer, to-do lists, a calendar, stickers and Mugzy. Runs in your browser. Two worlds free."/>
+<meta name="description" content="A cozy desk for your computer. Decorate it with stickers, add your notes, to-dos and calendar, start a focus timer and get to work. Two worlds are free. No account, no download."/>
+<link rel="canonical" href="https://cozydesk.app/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="CozyDesk"/>
+<meta property="og:url" content="https://cozydesk.app/"/>
+<meta property="og:title" content="CozyDesk: a cozy desk world for your computer"/>
+<meta property="og:description" content="A cozy desk for your computer. Decorate it with stickers, add your notes, to-dos and calendar, start a focus timer and get to work. Two worlds are free. No account, no download."/>
+<meta property="og:image" content="https://cozydesk.app/images/share.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Six cozy CozyDesk worlds"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
-<title>CozyDesk — an immersive desk world for focus and relaxation</title>
+<title>CozyDesk: a cozy desk world for focus and relaxation</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -178,7 +189,7 @@ header{
 
 /* worlds showcase (the star) */
 .worlds-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;
   max-width:1080px;margin:0 auto;
 }
 .world-card{
@@ -275,6 +286,15 @@ footer .credit a:hover{color:var(--accent-dark)}
   .pricing-grid{grid-template-columns:1fr}
   .footer-row{flex-direction:column;align-items:flex-start}
 }
+.buy-link{display:inline-block;margin-left:0.6rem;font-size:0.86rem;font-weight:800;color:var(--accent-dark);text-decoration:none;border-bottom:2px solid var(--line)}
+.buy-link:hover{border-color:var(--accent)}
+/* phones and tablets can't run the desk, so they get "email me the link" */
+.on-phone{display:none}
+@media (hover:none) and (pointer:coarse){
+  .on-computer{display:none!important}
+  .hero-cta-row.on-phone{display:flex}
+  p.on-phone{display:block}
+}
 </style>
 </head>
 <body>
@@ -298,82 +318,108 @@ footer .credit a:hover{color:var(--accent-dark)}
 <header>
   <div class="nav-row">
     <a href="#" class="nav-brand">
-      <img src="images/cozydesklogo.png" alt="CozyDesk"/>
+      <img src="images/cozydesklogo.webp" alt="CozyDesk"/>
     </a>
     <div class="nav-links">
       <a href="#worlds" class="nav-link">Worlds</a>
       <a href="#pricing" class="nav-link">Pricing</a>
-      <a href="https://app.cozydesk.app" class="btn-primary" target="_blank" rel="noopener">Open CozyDesk</a>
+      <a href="https://app.cozydesk.app" class="btn-primary on-computer" target="_blank" rel="noopener">Open CozyDesk</a>
     </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="eyebrow">An indie app by DoodleAndy</div>
-  <h1>An immersive desk world for focus and relaxation.</h1>
-  <p class="hero-sub">CozyDesk is a desktop-only app that makes work feel calm, cozy, and fun. Build your own immersive desk with stickers, themes, and a Pomodoro timer designed for deep focus.</p>
-  <div class="hero-cta-row">
-    <a href="https://app.cozydesk.app" class="btn-primary btn-hero" target="_blank" rel="noopener">Open CozyDesk</a>
+  <h1>Build a cozy desk you'll love working at.</h1>
+  <p class="hero-sub">Pick a world, decorate your desk with stickers, then add your notes, to-dos and calendar. Press start on the focus timer, put on some calm music and get your work done.</p>
+  <div class="hero-cta-row on-computer">
+    <a href="https://app.cozydesk.app" class="btn-primary btn-hero" target="_blank" rel="noopener">Open CozyDesk free</a>
+  </div>
+  <div class="hero-cta-row on-phone">
+    <a href="mailto:?subject=Open%20CozyDesk%20on%20my%20computer&body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fapp.cozydesk.app" class="btn-primary btn-hero">Email me the link</a>
   </div>
   <div class="hero-no-download">
-    <p>Runs in your browser — no downloads, no setup.</p>
-    <p class="hero-no-download-sub">To add CozyDesk to your dock or taskbar, see the instructions inside the app.</p>
-    <p class="hero-no-download-sub">Desktop Mac / PC only.</p>
+    <p class="on-computer">Free to start. No account, no download.</p>
+    <p class="on-phone">CozyDesk is made for your computer. Send yourself the link and open it there.</p>
+    <p class="hero-no-download-sub">For Mac and PC.</p>
   </div>
   <div class="hero-media">
     <video src="images/hero-loop.mp4" autoplay loop muted playsinline
-      poster="images/cafe.png" aria-label="A live CozyDesk desk"></video>
+      poster="images/kawaii.webp" aria-label="A live CozyDesk desk"></video>
   </div>
 </section>
 
 <section class="section section-band" id="demo">
   <div class="section-head">
-    <h2>See how CozyDesk makes focus feel immersive and cozy.</h2>
+    <h2>Make it yours. This one is Ancient Dynasty.</h2>
   </div>
   <div class="demo-media">
-    <!-- Andrew: swap this for the demo video when ready -->
-    <img src="images/lofi.png" alt="CozyDesk demo"/>
+    <img src="images/dynasty.webp" alt="A finished desk in the Ancient Dynasty world" width="1280" height="720" loading="lazy"/>
   </div>
 </section>
 
 <section class="section" id="worlds">
   <div class="section-head">
-    <h2>Four worlds. Each one a different mood.</h2>
-    <p>Two are free. Unlock the rest for $2.99 each — or grab them all.</p>
+    <h2>Six worlds. Each one a different mood.</h2>
+    <p>Two are free. The rest are $2.99 each, or get them all for $10.99.</p>
   </div>
   <div class="worlds-grid">
     <div class="world-card">
-      <img class="world-thumb" src="images/kawaii.png" alt="Cozy Kawaii world"/>
+      <img class="world-thumb" loading="lazy" src="images/kawaii.webp" alt="Cozy Kawaii world"/>
       <div class="world-body">
         <div class="world-name">Cozy Kawaii</div>
         <span class="tag tag-free">Free</span>
       </div>
     </div>
     <div class="world-card">
-      <img class="world-thumb" src="images/lofi.png" alt="Lo-Fi Night world"/>
+      <img class="world-thumb" loading="lazy" src="images/lofi.webp" alt="Lo-Fi Night world"/>
       <div class="world-body">
         <div class="world-name">Lo-Fi Night</div>
         <span class="tag tag-free">Free</span>
       </div>
     </div>
     <div class="world-card">
-      <img class="world-thumb" src="images/cafe.png" alt="Café Morning world"/>
+      <img class="world-thumb" loading="lazy" src="images/cafe.webp" alt="Café Morning world"/>
       <div class="world-body">
         <div class="world-name">Café Morning</div>
         <span class="tag tag-lock">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
           $2.99
         </span>
+        <a class="buy-link" href="https://doodleandy.gumroad.com/l/cafe-morning" target="_blank" rel="noopener">Get this world</a>
       </div>
     </div>
     <div class="world-card">
-      <img class="world-thumb" src="images/steampunk.png" alt="Steampunk world"/>
+      <img class="world-thumb" loading="lazy" src="images/steampunk.webp" alt="Steampunk world"/>
       <div class="world-body">
         <div class="world-name">Steampunk</div>
         <span class="tag tag-lock">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
           $2.99
         </span>
+        <a class="buy-link" href="https://doodleandy.gumroad.com/l/steampunk" target="_blank" rel="noopener">Get this world</a>
+      </div>
+    </div>
+    <div class="world-card">
+      <img class="world-thumb" loading="lazy" src="images/spacecruiser.webp" alt="Space Cruiser world"/>
+      <div class="world-body">
+        <div class="world-name">Space Cruiser</div>
+        <span class="tag tag-lock">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+          $2.99
+        </span>
+        <a class="buy-link" href="https://doodleandy.gumroad.com/l/space-cruiser" target="_blank" rel="noopener">Get this world</a>
+      </div>
+    </div>
+    <div class="world-card">
+      <img class="world-thumb" loading="lazy" src="images/dynasty.webp" alt="Ancient Dynasty world"/>
+      <div class="world-body">
+        <div class="world-name">Ancient Dynasty</div>
+        <span class="tag tag-lock">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+          $2.99
+        </span>
+        <a class="buy-link" href="https://doodleandy.gumroad.com/l/ancient-dynasty" target="_blank" rel="noopener">Get this world</a>
       </div>
     </div>
   </div>
@@ -390,7 +436,7 @@ footer .credit a:hover{color:var(--accent-dark)}
     </div>
     <div class="feature-mini">
       <div class="feature-mini-name">📝 Notes, To-Dos & Calendar</div>
-      <div class="feature-mini-desc">Sticky notes, to-do lists and a calendar — right on your desk where you can see them.</div>
+      <div class="feature-mini-desc">Sticky notes, to-do lists and a calendar, right on your desk where you can see them.</div>
     </div>
     <div class="feature-mini">
       <div class="feature-mini-name">🎵 Relax & Unwind</div>
@@ -426,19 +472,23 @@ footer .credit a:hover{color:var(--accent-dark)}
   <div class="pricing-grid">
     <div class="price-card highlight">
       <div class="price-title">Free Forever</div>
-      <div class="price-sub">Two full worlds — Cozy Kawaii and Lo-Fi Night — free to use, always. No account needed.</div>
+      <div class="price-sub">Cozy Kawaii and Lo-Fi Night are free to use, always. No account needed.</div>
     </div>
     <div class="price-card">
-      <div class="price-title">Premium Worlds</div>
-      <div class="price-sub">Café, Steampunk, and 2 more worlds coming soon — 6 total. Buy once, they're all yours.</div>
+      <div class="price-title">All-Access: $10.99</div>
+      <div class="price-sub">Café Morning, Steampunk, Space Cruiser and Ancient Dynasty. Pay once, they're all yours.</div>
+      <a class="btn-ghost" style="margin-top:1rem" href="https://doodleandy.gumroad.com/l/all-access" target="_blank" rel="noopener">Get all the worlds</a>
     </div>
   </div>
 </section>
 
 <section class="cta-band">
   <h2>Ready to build your cozy desk?</h2>
-  <div class="hero-cta-row">
-    <a href="https://app.cozydesk.app" class="btn-primary btn-hero" target="_blank" rel="noopener">Open CozyDesk</a>
+  <div class="hero-cta-row on-computer">
+    <a href="https://app.cozydesk.app" class="btn-primary btn-hero" target="_blank" rel="noopener">Open CozyDesk free</a>
+  </div>
+  <div class="hero-cta-row on-phone">
+    <a href="mailto:?subject=Open%20CozyDesk%20on%20my%20computer&body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fapp.cozydesk.app" class="btn-primary btn-hero">Email me the link</a>
   </div>
 </section>
 
