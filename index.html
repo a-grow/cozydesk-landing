@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://cozydesk.app/"/>
 <meta property="og:title" content="CozyDesk: build a cozy desk you'll love working at"/>
 <meta property="og:description" content="Decorate your desk, press Start Focus and grow a plant while you work. Two worlds are free. No account, no download."/>
-<meta property="og:image" content="https://cozydesk.app/images/share-2.jpg"/>
+<meta property="og:image" content="https://cozydesk.app/images/share-3.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="Mugzy the coffee mug waving on a cozy decorated desk"/>
@@ -133,7 +133,7 @@ header .home{margin-right:auto}
 @keyframes step{0%,100%{transform:translateX(-5%) rotate(-7deg)}25%,75%{transform:translateY(-6%)}50%{transform:translateX(5%) rotate(7deg)}}
 @keyframes dL{0%,100%{transform:rotate(130deg)}50%{transform:rotate(38deg)}}
 @keyframes dR{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(-134deg)}}
-.bubble{--x:532;--y:668;--w:180;position:absolute;z-index:5;left:calc(50% + var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));min-width:150px;padding:10px 14px;border-radius:18px;background:#FFFBF2;border:2px solid #E0A75C;color:var(--coffee);font-size:max(14px,calc(17*var(--u)));line-height:1.3;font-weight:800;text-align:center;pointer-events:none}
+.bubble{--x:532;--y:668;--w:180;position:absolute;z-index:5;left:calc(50% + var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));min-width:150px;padding:10px 14px;border-radius:18px;background:#FFFBF2;border:2px solid #E0A75C;color:var(--coffee);font-size:max(14px,calc(17*var(--u)));line-height:1.3;font-weight:800;text-align:center;text-wrap:balance;pointer-events:none}
 .bubble::before{content:'';position:absolute;left:-9px;top:18px;width:14px;height:14px;background:inherit;border:solid #E0A75C;border-width:0 0 2px 2px;transform:rotate(45deg)}
 /* day and night */
 .pick{position:absolute;z-index:6;left:50%;bottom:calc(20*var(--u));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border:0;border-radius:30px;background:#FFFBF2;box-shadow:0 6px 18px rgba(60,25,10,.28)}
@@ -156,7 +156,7 @@ header .home{margin-right:auto}
 @media(max-height:500px) and (min-aspect-ratio:1/1){.desk{--u:max(.62px,min(100vw / 1440,(100svh - 68px) / 816))}.say .on-phone,.say h1+p{display:none!important}}
 </style>
 <main id="top">
-<section class="desk" id="desk" aria-label="A little CozyDesk you can touch">
+<section class="desk is-night" id="desk" aria-label="A little CozyDesk you can touch">
   <div class="wall day"></div><div class="top day"></div><div class="wall night"></div><div class="top night"></div>
   <div class="say">
     <h1>Build a cozy desk you'll love working at.</h1>
@@ -169,7 +169,7 @@ header .home{margin-right:auto}
   </div>
   <div id="things"></div>
   <div class="s todo" style="--cx:404;--cy:182;--cw:244">
-    <img class="d" src="images/todo.webp" alt="" width="464" height="520"/><img class="n" data-src="images/n-todo.webp" alt=""/>
+    <img class="d" data-src="images/todo.webp" alt="" width="464" height="520"/><img class="n" src="images/n-todo.webp" alt=""/>
     <ul>
       <li><label><input type="checkbox" id="t-move"/><span>Move something</span></label></li>
       <li><label><input type="checkbox" id="t-mugzy"/><span>Say hi to Mugzy</span></label></li>
@@ -186,8 +186,8 @@ header .home{margin-right:auto}
   </span></button>
   <div class="bubble" id="bubble" role="status">Hi, I'm Mugzy!</div>
   <div class="pick" role="group" aria-label="Look at another free world">
-    <button type="button" data-world="day" aria-pressed="true">Cozy Kawaii</button>
-    <button type="button" data-world="night" aria-pressed="false">Lo-Fi Night</button>
+    <button type="button" data-world="night" aria-pressed="true">Lo-Fi Night</button>
+    <button type="button" data-world="day" aria-pressed="false">Cozy Kawaii</button>
   </div>
 </section>
 
@@ -327,16 +327,18 @@ const $=(q)=>document.querySelector(q), desk=$('#desk'), mugzy=$('#mugzy'), bubb
 // [picture, x, y, width] on a computer, then [x, y, width] on a phone (none = not shown there)
 const DAY=[['lights',-172,-10,344,-60,-5,150],['window',-690,150,310],['flowers',-462,280,98],['hanging',470,-8,206,112,-4,78],
  ['succulent',-694,438,132],['capybara',-548,470,256,-190,476,146],['boba',-272,420,132,-42,452,78],['laptop',-168,416,344],['cupcake',214,566,118],['plant-strawberry-pal',566,474,118]];
-const NIGHT=[['n-lights',-230,-2,460,-70,-3,170],['n-window',-704,164,340],['n-cat',-536,272,152,-192,512,140],['n-hanging',480,-8,96,140,-4,46],
+const NIGHT=[['n-lights',-230,-2,460,-70,-3,170],['n-window',-704,164,340,-192,408,164],['n-cat',-536,272,152,-192,512,140],['n-hanging',480,-8,96,140,-4,46],
  ['n-headphones',-676,560,146],['n-noodles',-500,520,118],['n-lamp',-332,404,132,-46,452,80],['n-computer',-172,416,336],['n-coffee',230,560,92],['plant-dj-cactus',566,474,118]];
-const put=(list,cls)=>list.map(([n,x,y,w,px,py,pw])=>`<div class="s take ${cls}${pw?' p':''}" style="--cx:${x};--cy:${y};--cw:${w};--px:${px};--py:${py};--pw:${pw}"><img ${cls==='d'?'':'data-'}src="images/${n}.webp" alt="" draggable="false"/></div>`).join('');
+const put=(list,cls)=>list.map(([n,x,y,w,px,py,pw])=>`<div class="s take ${cls}${pw?' p':''}" style="--cx:${x};--cy:${y};--cw:${w};--px:${px};--py:${py};--pw:${pw}"><img ${cls==='n'?'':'data-'}src="images/${n}.webp" alt="" draggable="false"/></div>`).join('');
 $('#things').innerHTML=put(DAY,'d')+put(NIGHT,'n');
 document.querySelectorAll('.shelf').forEach(s=>{s.innerHTML=s.dataset.plants.split(' ').map(p=>`<img loading="lazy" src="images/plant-${p}.webp" alt="" width="300" height="440"/>`).join('')});
 
 let quiet;
 const act=(cls,words,ms=3200)=>{mugzy.className='mug '+cls;if(words)bubble.textContent=words;clearTimeout(quiet);quiet=setTimeout(()=>{mugzy.className='mug'},ms)};
 const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
-act('waves',mouse?"Hi, I'm Mugzy! You can move things here.":"Hi, I'm Mugzy! Tap me.",5200);
+// With a mouse he says you can move things, until you have done it once. A finger only makes them wiggle, so there he doesn't.
+const hint=()=>mouse&&!$('#t-move').checked?' You can move things around here!':'';
+act('waves',"Hi, I'm Mugzy!"+(hint()||' Tap me.'),5200);
 const tick=(id,words)=>{const b=$(id);if(b.checked)return false;b.checked=true;react(words);return true};
 const react=(words)=>{const left=['#t-move','#t-mugzy'].filter(i=>!$(i).checked).length;
   if($('#t-open').checked)act('joy','See you at your desk!');
@@ -367,7 +369,7 @@ document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',
   desk.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
   desk.classList.toggle('is-night',night);
   document.querySelectorAll('.pick button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-  act('waves',night?'Ooh, a rainy night.':'Good morning!');
+  act('waves',(night?'Ooh, a rainy night.':'Good morning!')+hint(),4200);
 }));
 
 // The film only loads and plays when you can see it. Not at all if you asked for less movement: then you get the picture with controls.
