@@ -3,507 +3,380 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="theme-color" content="#FFFFFF"/>
-<meta name="description" content="A cozy desk for your computer. Decorate it with stickers, add your notes, to-dos and calendar, start a focus timer and get to work. Two worlds are free. No account, no download."/>
+<title>CozyDesk: a cozy desk world for focus and relaxation</title>
+<meta name="description" content="Build a cozy desk you'll love working at. Decorate it, add your notes and to-dos, press Start Focus and grow a plant while you work. Two worlds are free. No account, no download."/>
+<meta name="theme-color" content="#FFF6E6"/>
 <link rel="canonical" href="https://cozydesk.app/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="CozyDesk"/>
 <meta property="og:url" content="https://cozydesk.app/"/>
-<meta property="og:title" content="CozyDesk: a cozy desk world for your computer"/>
-<meta property="og:description" content="A cozy desk for your computer. Decorate it with stickers, add your notes, to-dos and calendar, start a focus timer and get to work. Two worlds are free. No account, no download."/>
-<meta property="og:image" content="https://cozydesk.app/images/share.jpg"/>
+<meta property="og:title" content="CozyDesk: build a cozy desk you'll love working at"/>
+<meta property="og:description" content="Decorate your desk, press Start Focus and grow a plant while you work. Two worlds are free. No account, no download."/>
+<meta property="og:image" content="https://cozydesk.app/images/share-2.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Six cozy CozyDesk worlds"/>
+<meta property="og:image:alt" content="Mugzy the coffee mug waving on a cozy decorated desk"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
-<title>CozyDesk: a cozy desk world for focus and relaxation</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg"/>
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png"/>
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
+<link rel="preload" as="font" type="font/woff2" href="fonts/dynapuff-latin-700-normal.woff2" crossorigin/>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-
-:root{
-  --bg:#FFFFFF;
-  --bg-soft:#FCF7F0;
-  --paper:#FFFFFF;
-  --ink:#3A2A1C;
-  --ink-soft:#7A6857;
-  --ink-faint:#B0A090;
-  --accent:#EF9A34;
-  --accent-2:#E8843C;
-  --accent-dark:#D57322;
-  --accent-ink:#FFFFFF;
-  --grad:linear-gradient(180deg,#F6B73C 0%,#E8843C 100%);
-  --line:#F0E7DA;
-  --free-bg:#E3F3E7;
-  --free-ink:#2F7A4C;
-  --lock-bg:#FBEFDB;
-  --lock-ink:#C97A1E;
-  --band:#FCF7F0;
-}
-
-body{
-  font-family:'Nunito',sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-}
-h1,h2,.wordmark,.btn-primary,.btn-bundle,.nav-brand span{font-family:'Baloo 2',cursive}
+/* Both fonts are free for commercial use (SIL Open Font License) and come from our own site. */
+@font-face{font-family:DynaPuff;font-weight:600;font-display:swap;src:url(fonts/dynapuff-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:DynaPuff;font-weight:700;font-display:swap;src:url(fonts/dynapuff-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:light;--cream:#FFF6E6;--coffee:#3F2010;--soft:#74523B;--caramel:#A94D12;--amber:#F6B23C;--night:#1B2050}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:600 17px/1.55 Nunito,system-ui,sans-serif;background:var(--cream);color:var(--coffee);overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:DynaPuff,Nunito,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,50px)}
+h3{font-size:22px;font-weight:600}
 a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}
-
-/* header */
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(255,255,255,0.9);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav-row{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0.85rem 1.5rem;max-width:1080px;margin:0 auto;
-}
-.nav-brand{display:flex;align-items:center;gap:0.5rem;text-decoration:none}
-.nav-brand img{height:110px;width:auto}
-.nav-links{display:flex;align-items:center;gap:1.5rem}
-.nav-links a.nav-link{
-  text-decoration:none;color:var(--ink-soft);font-weight:700;font-size:0.92rem;
-}
-.nav-links a.nav-link:hover{color:var(--accent-dark)}
-.btn-primary{
-  display:inline-flex;align-items:center;justify-content:center;
-  font-weight:700;text-decoration:none;
-  background:var(--grad);color:var(--accent-ink);
-  padding:0.6rem 1.3rem;border-radius:999px;
-  font-size:0.92rem;
-  box-shadow:0 6px 18px -6px rgba(232,132,60,0.5);
-  transition:filter 0.15s,transform 0.15s,box-shadow 0.15s;
-}
-.btn-primary:hover{filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 10px 24px -6px rgba(232,132,60,0.55)}
-
-/* secondary ghost button — the lighter "just open it" option */
-.btn-ghost{
-  display:inline-flex;align-items:center;justify-content:center;
-  font-family:'Baloo 2',cursive;font-weight:700;text-decoration:none;
-  background:#FFFFFF;color:var(--accent-dark);
-  border:2px solid var(--accent);
-  padding:calc(0.6rem - 2px) 1.3rem;border-radius:999px;
-  font-size:0.92rem;
-  transition:background 0.15s,transform 0.15s;
-}
-.btn-ghost:hover{background:var(--bg-soft);transform:translateY(-1px)}
-.btn-ghost.btn-hero{font-size:1.05rem;padding:calc(0.95rem - 2px) 2.2rem}
-
-/* hero */
-.hero{padding:2.75rem 1.5rem 3rem;text-align:center}
-.eyebrow{
-  display:inline-block;
-  font-weight:800;font-size:0.82rem;letter-spacing:1px;
-  color:var(--accent-dark);
-  margin-bottom:0.7rem;
-}
-.hero h1{
-  font-size:clamp(2rem,5vw,3.2rem);
-  line-height:1.14;
-  color:var(--ink);
-  max-width:780px;margin:0 auto 0.9rem;
-}
-.hero-sub{
-  font-size:1.05rem;color:var(--ink-soft);font-weight:600;
-  max-width:600px;margin:0 auto 1.6rem;line-height:1.7;
-}
-.hero-cta-row{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;
-}
-.hero-cta-row .btn-hero{min-width:340px}
-@media (max-width:400px){
-  .hero-cta-row .btn-hero{min-width:0;width:100%}
-}
-.btn-hero{font-size:1.05rem;padding:0.95rem 2.2rem}
-.hero-no-download{margin-bottom:2.25rem}
-.hero-no-download p{color:var(--ink-soft);font-weight:600;font-size:0.92rem;line-height:1.6}
-.hero-no-download-sub{color:var(--ink-faint)!important;font-weight:600;font-size:0.82rem!important;margin-top:0.15rem}
-
-.hero-media{
-  max-width:940px;margin:0 auto;
-  aspect-ratio:16/9;
-  border-radius:16px;
-  background:var(--paper);
-  overflow:hidden;
-  box-shadow:0 24px 50px -16px rgba(36,30,58,0.32),0 6px 18px rgba(36,30,58,0.08);
-  border:1px solid var(--line);
-}
-.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover}
-
-/* sections */
-.section{padding:3.75rem 1.5rem}
-.section-band{background:var(--band)}
-.section-head{text-align:center;margin-bottom:2.25rem}
-.section-head h2{font-size:clamp(1.6rem,3.5vw,2.2rem);color:var(--ink)}
-.section-head p{color:var(--ink-soft);font-weight:600;margin-top:0.5rem}
-
-/* demo */
-.demo-media{
-  max-width:820px;margin:0 auto;
-  aspect-ratio:16/9;
-  border-radius:16px;overflow:hidden;
-  background:var(--paper);border:1px solid var(--line);
-  box-shadow:0 18px 40px -14px rgba(36,30,58,0.28);
-}
-.demo-media img{width:100%;height:100%;object-fit:cover}
-
-/* features */
-.features-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;
-  max-width:1080px;margin:0 auto;
-}
-.feature-card{
-  border-radius:16px;overflow:hidden;
-  background:var(--paper);
-  border:1px solid var(--line);
-  box-shadow:0 8px 20px -12px rgba(36,30,58,0.16);
-  transition:transform 0.2s ease,box-shadow 0.2s ease;
-}
-@media (hover:hover){
-  .feature-card:hover{transform:translateY(-5px);box-shadow:0 18px 32px -14px rgba(36,30,58,0.26)}
-}
-.feature-thumb{
-  aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top;
-  background:var(--bg-soft);
-}
-.feature-body{padding:1rem 1.1rem 1.2rem}
-.feature-name{font-weight:800;font-size:0.98rem;color:var(--ink);margin-bottom:0.35rem}
-.feature-desc{font-size:0.86rem;color:var(--ink-soft);font-weight:600;line-height:1.5}
-.tag{
-  display:inline-flex;align-items:center;gap:0.3rem;
-  font-size:0.72rem;font-weight:800;
-  padding:0.22rem 0.6rem;border-radius:999px;margin-top:0.6rem;
-}
-.tag-free{background:var(--free-bg);color:var(--free-ink)}
-.tag-lock{background:var(--lock-bg);color:var(--lock-ink)}
-.tag-lock svg{width:11px;height:11px}
-
-/* worlds showcase (the star) */
-.worlds-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;
-  max-width:1080px;margin:0 auto;
-}
-.world-card{
-  border-radius:16px;overflow:hidden;
-  background:var(--paper);border:1px solid var(--line);
-  box-shadow:0 8px 20px -12px rgba(58,42,28,0.18);
-  transition:transform 0.2s ease,box-shadow 0.2s ease;
-}
-@media (hover:hover){
-  .world-card:hover{transform:translateY(-5px);box-shadow:0 18px 32px -14px rgba(58,42,28,0.28)}
-}
-.world-thumb{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top;background:var(--bg-soft)}
-.world-body{padding:0.9rem 1rem 1.1rem}
-.world-name{font-weight:800;font-size:0.98rem;color:var(--ink);margin-bottom:0.5rem}
-
-/* slim secondary feature row */
-.feature-row{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
-  max-width:860px;margin:0 auto;
-}
-.feature-mini{text-align:center}
-.feature-mini-name{font-weight:800;font-size:1rem;color:var(--ink);margin-bottom:0.3rem}
-.feature-mini-desc{font-size:0.88rem;color:var(--ink-soft);font-weight:600;line-height:1.5}
-
-/* testimonials */
-.testi-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;
-  max-width:900px;margin:0 auto;
-}
-.testi-card{
-  background:var(--paper);border:1px solid var(--line);
-  border-radius:16px;padding:1.6rem 1.5rem;
-  box-shadow:0 8px 20px -12px rgba(36,30,58,0.14);
-}
-.testi-quote{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.55;margin-bottom:0.9rem}
-.testi-quote::before{content:'“';color:var(--accent);font-family:'Baloo 2',cursive;font-size:1.3rem;margin-right:0.1rem}
-.testi-who{font-size:0.86rem;font-weight:700;color:var(--ink-soft)}
-.testi-who span{color:var(--ink-faint);font-weight:600}
-
-/* indie note */
-.indie{
-  text-align:center;max-width:560px;margin:0 auto;
-  color:var(--ink-soft);font-weight:600;font-size:1.05rem;line-height:1.7;
-}
-
-/* pricing */
-.pricing-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;
-  max-width:720px;margin:0 auto;
-}
-.price-card{
-  background:var(--paper);border:1px solid var(--line);
-  border-radius:16px;padding:1.75rem 1.5rem;text-align:center;
-  box-shadow:0 8px 20px -12px rgba(36,30,58,0.14);
-}
-.price-card.highlight{border-color:var(--accent);box-shadow:0 12px 28px -12px rgba(232,132,60,0.35)}
-.price-title{font-family:'Baloo 2',cursive;font-weight:700;font-size:1.2rem;color:var(--ink);margin-bottom:0.4rem}
-.price-sub{font-size:0.9rem;color:var(--ink-soft);font-weight:600;line-height:1.55}
-
-/* bottom CTA */
-.cta-band{text-align:center;padding:3.75rem 1.5rem}
-.cta-band h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--ink);margin-bottom:1.4rem;max-width:520px;margin-left:auto;margin-right:auto}
-
-/* footer */
-footer{
-  border-top:1px solid var(--line);
-  padding:2rem 1.5rem;
-  display:flex;flex-direction:column;gap:0.9rem;
-  max-width:1080px;margin:0 auto;
-  font-size:0.85rem;color:var(--ink-faint);font-weight:700;
-}
-.footer-row{display:flex;flex-wrap:wrap;gap:0.75rem 1.5rem;align-items:center;justify-content:space-between;width:100%}
-.footer-links{display:flex;gap:1.1rem;flex-wrap:wrap}
-.footer-links a{text-decoration:none;color:var(--ink-soft)}
-.footer-links a:hover{color:var(--accent-dark)}
-footer .credit a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--line)}
-footer .credit a:hover{color:var(--accent-dark)}
-.footer-contact{font-weight:600}
-.footer-contact a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--line)}
-.footer-contact a:hover{color:var(--accent-dark)}
-
-@media (max-width:860px){
-  .features-grid{grid-template-columns:repeat(2,1fr)}
-  .worlds-grid{grid-template-columns:repeat(2,1fr)}
-  .feature-row{grid-template-columns:1fr;gap:1.75rem;max-width:420px}
-}
-@media (max-width:560px){
-  .nav-links{gap:0.9rem}
-  .nav-links a.nav-link{display:none}
-  .nav-brand img{height:84px}
-  .features-grid{grid-template-columns:1fr}
-  .worlds-grid{grid-template-columns:1fr}
-  .testi-grid{grid-template-columns:1fr}
-  .pricing-grid{grid-template-columns:1fr}
-  .footer-row{flex-direction:column;align-items:flex-start}
-}
-.buy-link{display:inline-block;margin-left:0.6rem;font-size:0.86rem;font-weight:800;color:var(--accent-dark);text-decoration:none;border-bottom:2px solid var(--line)}
-.buy-link:hover{border-color:var(--accent)}
-/* phones and tablets can't run the desk, so they get "email me the link" */
-.on-phone{display:none}
-@media (hover:none) and (pointer:coarse){
-  .on-computer{display:none!important}
-  .hero-cta-row.on-phone{display:flex}
-  p.on-phone{display:block}
-}
+:focus-visible{outline:3px solid #2A63D6;outline-offset:3px;border-radius:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:620px;margin-top:14px;text-wrap:pretty}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 34px;border-radius:99px;background:var(--amber);color:#3A2010;font-weight:800;font-size:20px;text-decoration:none;box-shadow:inset 0 -5px 0 #DA8F1F,0 8px 20px rgba(80,40,10,.25);transition:transform .15s,filter .15s}
+.go:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.go:active{transform:translateY(1px)}
+.go.little{min-height:44px;padding:0 20px;font-size:16px;border-radius:22px;box-shadow:inset 0 -4px 0 #DA8F1F}
+.on-phone{display:none!important}
+@media (hover:none) and (pointer:coarse){.on-phone{display:inline-flex!important}p.on-phone{display:block!important}.on-computer{display:none!important}}
 </style>
 </head>
 <body>
 <script>
-(function(){
-  try{
-    if('serviceWorker' in navigator){
-      navigator.serviceWorker.getRegistrations().then(function(regs){
-        regs.forEach(function(r){ r.unregister(); });
-      });
-    }
-    if(window.caches && caches.keys){
-      caches.keys().then(function(keys){
-        keys.forEach(function(k){ caches.delete(k); });
-      });
-    }
-  }catch(e){}
-})();
+// Clears an old service worker that once showed returning visitors a white page.
+(function(){try{
+  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});
+  if(window.caches&&caches.keys)caches.keys().then(function(k){k.forEach(function(x){caches.delete(x)})}).catch(function(){});
+}catch(e){}})();
 </script>
 
-<header>
-  <div class="nav-row">
-    <a href="#" class="nav-brand">
-      <img src="images/cozydesklogo.webp" alt="CozyDesk"/>
-    </a>
-    <div class="nav-links">
-      <a href="#worlds" class="nav-link">Worlds</a>
-      <a href="#pricing" class="nav-link">Pricing</a>
-      <a href="https://app.cozydesk.app" class="btn-primary on-computer" data-goatcounter-click="click-open-app-menu" data-goatcounter-title="Clicked: Open CozyDesk (menu)" target="_blank" rel="noopener">Open CozyDesk</a>
-    </div>
-  </div>
-</header>
+<style>
+header{position:sticky;top:0;z-index:50;background:var(--cream);box-shadow:0 2px 0 rgba(120,70,30,.14)}
+header .wrap{height:68px;display:flex;align-items:center;gap:26px}
+header .home{align-self:flex-start}
+header img{height:128px;width:auto;margin:4px 0 0 -10px;transform-origin:0 0;transition:transform .3s ease;filter:drop-shadow(0 5px 8px rgba(60,25,10,.3))}
+.scrolled header img{transform:scale(.47)}
+header a:not(.go){text-decoration:none;font-weight:800}
+header .home{margin-right:auto}
+@media(max-width:700px){header .wrap{height:60px;padding:0 16px}header img{height:88px;margin-left:-6px}.scrolled header img{transform:scale(.6)}header .nav{display:none}header .go span{display:none}}
+.go{white-space:nowrap}
+</style>
+<header><div class="wrap">
+  <a class="home" href="#top"><img src="images/logo-stacked.svg" alt="CozyDesk" width="208" height="128"/></a>
+  <a class="nav" href="#worlds">Worlds</a>
+  <a class="nav" href="#pricing">Pricing</a>
+  <a class="go little" href="https://app.cozydesk.app" target="_blank" rel="noopener" data-goatcounter-click="click-open-app-menu" data-goatcounter-title="Clicked: Open CozyDesk (menu)">Open<span>&nbsp;CozyDesk</span></a>
+</div></header>
 
-<section class="hero">
-  <div class="eyebrow">An indie app by DoodleAndy</div>
-  <h1>Build a cozy desk you'll love working at.</h1>
-  <p class="hero-sub">Pick a world, decorate your desk with stickers, then add your notes, to-dos and calendar. Press start on the focus timer, put on some calm music and get your work done.</p>
-  <div class="hero-cta-row on-computer">
-    <a href="https://app.cozydesk.app" class="btn-primary btn-hero" data-goatcounter-click="click-open-app-top" data-goatcounter-title="Clicked: Open CozyDesk free (top)" target="_blank" rel="noopener">Open CozyDesk free</a>
+<style>
+/* The hero is a real desk. Every thing has --x (from the middle), --y (from the top) and --w, in units of --u. */
+.desk{--u:min(100vw / 1440,(100svh - 68px) / 816);--line:520;position:relative;height:calc(816*var(--u));min-height:480px;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none}
+.wall,.top{position:absolute;inset-inline:0;background-size:cover;transition:opacity .7s}
+.wall{top:0;height:calc(var(--line)*var(--u) + 1px);background-position:50% 100%}
+.top{top:calc(var(--line)*var(--u));bottom:0;background-position:50% 0}
+.wall.day{background-color:#EDC49A;background-image:url(images/wall-day.webp)}
+.top.day{background-color:#FBCBD0;background-image:url(images/desk-day.webp)}
+.wall.night,.top.night{opacity:0}
+.is-night .wall.night{opacity:1;background-image:url(images/wall-night.webp)}
+.is-night .top.night{opacity:1;background-image:url(images/desk-night.webp)}
+.s{--x:var(--cx);--y:var(--cy);--w:var(--cw);position:absolute;left:calc(50% + var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));transition:opacity .5s,scale .35s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 4px 5px rgba(60,25,10,.22))}
+.s img{width:100%;height:auto;pointer-events:none}
+.s.take{cursor:grab;touch-action:manipulation}
+.s.held{cursor:grabbing;scale:1.07;filter:drop-shadow(0 14px 14px rgba(60,25,10,.35))}
+.s.hop{animation:hop .5s ease-out}
+@keyframes hop{0%{rotate:0deg}25%{rotate:-6deg;scale:1.08}55%{rotate:5deg}80%{rotate:-2deg}100%{rotate:0deg}}
+.desk:not(.is-night) .n,.is-night .d{opacity:0;scale:.8;pointer-events:none}
+.say{position:absolute;z-index:3;left:50%;top:calc(88*var(--u));transform:translateX(-50%);width:calc(700*var(--u));text-align:center;transition:color .6s}
+.say h1{font-size:calc(58*var(--u));line-height:1.08}
+.say p{margin:calc(16*var(--u)) auto 0;font-size:max(15px,calc(20*var(--u)));line-height:1.4;font-weight:700;max-width:30em;text-wrap:balance}
+.say .btns{margin-top:calc(22*var(--u));display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.say .go{min-height:max(46px,calc(62*var(--u)));font-size:max(17px,calc(22*var(--u)))}
+.say .tiny{font-size:max(14px,calc(16*var(--u)));margin-top:calc(12*var(--u))}
+.is-night .say{color:#FFF1D6}
+.say .tiny span,.say .plain{background:rgba(255,248,234,.9);color:var(--coffee);border-radius:20px;padding:4px 16px}
+.plain{font-weight:800;min-height:46px;display:inline-flex;align-items:center;color:inherit}
+/* the to-do paper */
+.todo{container-type:inline-size}
+.todo ul{list-style:none;padding:0;position:absolute;left:14%;right:9%;top:31%;display:grid;gap:2cqw}
+.todo label{display:flex;align-items:center;gap:4cqw;min-height:11cqw;font-size:7.6cqw;font-weight:700;line-height:1.15;cursor:pointer}
+.todo input{appearance:none;-webkit-appearance:none;flex:none;width:8cqw;height:8cqw;margin:0;border:max(1.5px,.8cqw) solid #A9713E;border-radius:1.8cqw;background:#FFFDF6;cursor:pointer}
+.todo input:checked{background:#74AD5A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/86% no-repeat;border-color:#5C9343}
+.todo input:checked+span{text-decoration:line-through;opacity:.62}
+.is-night .todo{color:#FFF1D6}
+.is-night .todo ul{top:54%;gap:0;left:16%}.is-night .todo label{min-height:9.6cqw;font-size:7.2cqw}
+.todo .n{position:absolute;inset:0 0 auto}
+.todo img{transition:opacity .5s}
+/* Mugzy: parts of his own drawings, moved like a paper puppet (same as in the app) */
+.mug{--x:352;--y:446;--w:196;position:absolute;z-index:4;left:calc(50% + var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));aspect-ratio:368/461;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(50,20,10,.3))}
+.mug *{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hopper{transform-origin:45.6% 99%}.bod{transform-origin:45.6% 78%;animation:breathe 3.6s ease-in-out infinite}
+.armL{transform-origin:14.9% 62.3%;transform:rotate(6deg)}.armR{transform-origin:76.6% 60.3%;animation:swayR 3.6s ease-in-out infinite}
+.steam{transform-origin:43.5% 18.4%;animation:steam 4.2s ease-in-out infinite}
+.eyeL{transform-origin:32.3% 49.6%;animation:blink 4.1s infinite}.eyeR{transform-origin:58% 49%;animation:blink 4.1s infinite}
+.mug .laugh,.mug .happy{opacity:0}
+.waves .armL{animation:wave .62s ease-in-out infinite alternate}
+.waves .laugh,.joy .laugh,.joy .happy{opacity:1}.waves .smile,.joy .smile,.joy .eyes{opacity:0}
+.joy .hopper{animation:step 1.12s ease-in-out infinite}
+.joy .armL{animation:dL 1.12s ease-in-out infinite}.joy .armR{animation:dR 1.12s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.018,.982)}}
+@keyframes swayR{50%{transform:rotate(-6deg)}}
+@keyframes steam{0%,100%{transform:rotate(-5deg) scale(1,.95)}50%{transform:rotate(7deg) scale(.95,1.06)}}
+@keyframes blink{0%,94%,100%{transform:none}95.8%,97.2%{transform:scale(1.15,.1)}}
+@keyframes wave{from{transform:rotate(104deg)}to{transform:rotate(140deg)}}
+@keyframes step{0%,100%{transform:translateX(-5%) rotate(-7deg)}25%,75%{transform:translateY(-6%)}50%{transform:translateX(5%) rotate(7deg)}}
+@keyframes dL{0%,100%{transform:rotate(130deg)}50%{transform:rotate(38deg)}}
+@keyframes dR{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(-134deg)}}
+.bubble{--x:532;--y:668;--w:180;position:absolute;z-index:5;left:calc(50% + var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));min-width:150px;padding:10px 14px;border-radius:18px;background:#FFFBF2;border:2px solid #E0A75C;color:var(--coffee);font-size:max(14px,calc(17*var(--u)));line-height:1.3;font-weight:800;text-align:center;pointer-events:none}
+.bubble::before{content:'';position:absolute;left:-9px;top:18px;width:14px;height:14px;background:inherit;border:solid #E0A75C;border-width:0 0 2px 2px;transform:rotate(45deg)}
+/* day and night */
+.pick{position:absolute;z-index:6;left:50%;bottom:calc(20*var(--u));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border:0;border-radius:30px;background:#FFFBF2;box-shadow:0 6px 18px rgba(60,25,10,.28)}
+.pick button{min-height:44px;padding:0 18px;border:0;border-radius:23px;background:none;color:var(--coffee);font:800 16px Nunito,sans-serif;white-space:nowrap;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--coffee);color:#FFF6E6}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .desk{--u:min(100vw / 390,1.7px);--line:500;height:calc(740*var(--u))}
+  .s{--x:var(--px);--y:var(--py);--w:var(--pw)}
+  .s:not(.p){display:none}
+  .mug{--x:52;--y:478;--w:124}
+  .bubble{--x:-172;--y:612;--w:222}.bubble::before{left:auto;right:-9px;border-width:2px 2px 0 0}
+  .say{width:calc(350*var(--u));top:calc(66*var(--u))}
+  .say h1{font-size:calc(37*var(--u))}
+  .say p{font-size:calc(16.5*var(--u));margin-top:calc(12*var(--u))}
+  .say .btns{flex-direction:column;align-items:center;gap:12px}
+  .say .go{min-height:calc(56*var(--u));width:calc(300*var(--u));font-size:calc(19*var(--u))}
+  .pick{bottom:calc(12*var(--u))}
+  .pick button{font-size:15px;padding:0 14px}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.desk{--u:max(.62px,min(100vw / 1440,(100svh - 68px) / 816))}.say .on-phone,.say h1+p{display:none!important}}
+</style>
+<main id="top">
+<section class="desk" id="desk" aria-label="A little CozyDesk you can touch">
+  <div class="wall day"></div><div class="top day"></div><div class="wall night"></div><div class="top night"></div>
+  <div class="say">
+    <h1>Build a cozy desk you'll love working at.</h1>
+    <p>Decorate it, add your notes and to-dos, then press Start Focus. A plant grows while you work.</p>
+    <div class="btns">
+      <a class="go" href="https://app.cozydesk.app" target="_blank" rel="noopener" data-goatcounter-click="click-open-app-top" data-goatcounter-title="Clicked: Open CozyDesk free (top)">Open CozyDesk free</a>
+      <a class="plain on-phone" href="mailto:?subject=Open%20CozyDesk%20on%20my%20computer&body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fapp.cozydesk.app" data-goatcounter-click="click-email-link-top" data-goatcounter-title="Clicked: Email me the link (top)">Email me the link for my computer</a>
+    </div>
+    <p class="tiny on-computer"><span>No account, no download</span></p>
   </div>
-  <div class="hero-cta-row on-phone">
-    <a href="mailto:?subject=Open%20CozyDesk%20on%20my%20computer&body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fapp.cozydesk.app" class="btn-primary btn-hero" data-goatcounter-click="click-email-link-top" data-goatcounter-title="Clicked: Email me the link (top)">Email me the link</a>
+  <div id="things"></div>
+  <div class="s todo" style="--cx:404;--cy:182;--cw:244">
+    <img class="d" src="images/todo.webp" alt="" width="464" height="520"/><img class="n" data-src="images/n-todo.webp" alt=""/>
+    <ul>
+      <li><label><input type="checkbox" id="t-move"/><span>Move something</span></label></li>
+      <li><label><input type="checkbox" id="t-mugzy"/><span>Say hi to Mugzy</span></label></li>
+      <li><label><input type="checkbox" id="t-open"/><span>Open my desk</span></label></li>
+    </ul>
   </div>
-  <div class="hero-no-download">
-    <p class="on-computer">Free to start. No account, no download.</p>
-    <p class="on-phone">CozyDesk is made for your computer. Send yourself the link and open it there.</p>
-    <p class="hero-no-download-sub">For Mac and PC.</p>
-  </div>
-  <div class="hero-media">
-    <video src="images/hero-loop.mp4" autoplay loop muted playsinline
-      poster="images/kawaii.webp" aria-label="A live CozyDesk desk"></video>
+  <button class="mug waves" id="mugzy" aria-label="Say hi to Mugzy"><span class="hopper">
+    <svg viewBox="0 0 368 461" aria-hidden="true"><path d="M55 287L96 294" fill="none" stroke="#1a0e14" stroke-width="27" stroke-linecap="round"/></svg>
+    <img class="armL" src="images/mugzy/armL.webp" alt=""/><img src="images/mugzy/legL.webp" alt=""/><img src="images/mugzy/legR.webp" alt=""/>
+    <span class="bod"><img class="steam" src="images/mugzy/steam.webp" alt=""/><img src="images/mugzy/body.webp" alt=""/>
+      <span class="eyes"><img class="eyeL" src="images/mugzy/eyeL.webp" alt=""/><img class="eyeR" src="images/mugzy/eyeR.webp" alt=""/></span>
+      <svg class="happy" viewBox="0 0 368 461" aria-hidden="true"><path d="M101 236Q119 208 137 236M195 234Q213 206 232 234" fill="none" stroke="#1a0e14" stroke-width="7.5" stroke-linecap="round"/></svg>
+      <img class="smile" src="images/mugzy/smile.webp" alt=""/><img class="laugh" src="images/mugzy/laugh.webp" alt=""/><img class="armR" src="images/mugzy/armR.webp" alt=""/></span>
+  </span></button>
+  <div class="bubble" id="bubble" role="status">Hi, I'm Mugzy!</div>
+  <div class="pick" role="group" aria-label="Look at another free world">
+    <button type="button" data-world="day" aria-pressed="true">Cozy Kawaii</button>
+    <button type="button" data-world="night" aria-pressed="false">Lo-Fi Night</button>
   </div>
 </section>
 
-<section class="section section-band" id="demo">
-  <div class="section-head">
-    <h2>Make it yours. This one is Ancient Dynasty.</h2>
-  </div>
-  <div class="demo-media">
-    <img src="images/dynasty.webp" alt="A finished desk in the Ancient Dynasty world" width="1280" height="720" loading="lazy"/>
-  </div>
+<style>
+.film{background:var(--night);color:#FFF1D6;padding:84px 0 0;text-align:center}
+.film .lead{margin-inline:auto;color:#D6D3F0}
+.film figure{max-width:1040px;margin:38px auto 0;padding:0 24px}
+.film video{width:100%;height:auto;object-fit:cover;aspect-ratio:16/10;border-radius:22px 22px 0 0;background:#1d2c5c;box-shadow:0 0 0 6px #343A78,0 -10px 80px rgba(150,120,255,.28)}
+</style>
+<section class="film">
+  <div class="wrap"><h2>One quiet session, one new plant</h2>
+  <p class="lead">Press Start Focus and Mugzy sits down to read next to you. When the timer ends, your plant blooms. This is the real app, sped up.</p></div>
+  <figure><video id="film" src="images/focus-film.mp4" poster="images/focus-film.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="The Lo-Fi Night desk. Start Focus is pressed, Mugzy reads, a sprout grows into a lavender plant and Mugzy dances."></video></figure>
 </section>
 
-<section class="section" id="worlds">
-  <div class="section-head">
-    <h2>Six worlds. Each one a different mood.</h2>
-    <p>Two are free. The rest are $2.99 each, or get them all for $10.99.</p>
-  </div>
-  <div class="worlds-grid">
-    <div class="world-card">
-      <img class="world-thumb" loading="lazy" src="images/kawaii.webp" alt="Cozy Kawaii world"/>
-      <div class="world-body">
-        <div class="world-name">Cozy Kawaii</div>
-        <span class="tag tag-free">Free</span>
-      </div>
-    </div>
-    <div class="world-card">
-      <img class="world-thumb" loading="lazy" src="images/lofi.webp" alt="Lo-Fi Night world"/>
-      <div class="world-body">
-        <div class="world-name">Lo-Fi Night</div>
-        <span class="tag tag-free">Free</span>
-      </div>
-    </div>
-    <div class="world-card">
-      <img class="world-thumb" loading="lazy" src="images/cafe.webp" alt="Café Morning world"/>
-      <div class="world-body">
-        <div class="world-name">Café Morning</div>
-        <span class="tag tag-lock">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
-          $2.99
-        </span>
-        <a class="buy-link" data-goatcounter-click="click-buy-cafe-morning" data-goatcounter-title="Clicked: buy Café Morning" href="https://doodleandy.gumroad.com/l/cafe-morning" target="_blank" rel="noopener">Get this world</a>
-      </div>
-    </div>
-    <div class="world-card">
-      <img class="world-thumb" loading="lazy" src="images/steampunk.webp" alt="Steampunk world"/>
-      <div class="world-body">
-        <div class="world-name">Steampunk</div>
-        <span class="tag tag-lock">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
-          $2.99
-        </span>
-        <a class="buy-link" data-goatcounter-click="click-buy-steampunk" data-goatcounter-title="Clicked: buy Steampunk" href="https://doodleandy.gumroad.com/l/steampunk" target="_blank" rel="noopener">Get this world</a>
-      </div>
-    </div>
-    <div class="world-card">
-      <img class="world-thumb" loading="lazy" src="images/spacecruiser.webp" alt="Space Cruiser world"/>
-      <div class="world-body">
-        <div class="world-name">Space Cruiser</div>
-        <span class="tag tag-lock">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
-          $2.99
-        </span>
-        <a class="buy-link" data-goatcounter-click="click-buy-space-cruiser" data-goatcounter-title="Clicked: buy Space Cruiser" href="https://doodleandy.gumroad.com/l/space-cruiser" target="_blank" rel="noopener">Get this world</a>
-      </div>
-    </div>
-    <div class="world-card">
-      <img class="world-thumb" loading="lazy" src="images/dynasty.webp" alt="Ancient Dynasty world"/>
-      <div class="world-body">
-        <div class="world-name">Ancient Dynasty</div>
-        <span class="tag tag-lock">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2"/></svg>
-          $2.99
-        </span>
-        <a class="buy-link" data-goatcounter-click="click-buy-ancient-dynasty" data-goatcounter-title="Clicked: buy Ancient Dynasty" href="https://doodleandy.gumroad.com/l/ancient-dynasty" target="_blank" rel="noopener">Get this world</a>
-      </div>
-    </div>
-  </div>
+<style>
+.green{position:relative;background:#BFE3F2 url(images/greenhouse.webp) 50% 40%/cover;padding:76px 0 64px;text-align:center}
+.green .card{display:inline-block;max-width:700px;padding:26px 36px 28px;border-radius:30px;background:rgba(255,251,242,.95);box-shadow:0 10px 30px rgba(50,70,40,.2)}
+.green .lead{margin-inline:auto}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);max-width:980px;margin:34px auto 0;padding:0 24px;align-items:end;position:relative}
+.shelf::after{content:'';position:absolute;inset:auto 0 -20px;height:24px;border-radius:8px;background:linear-gradient(#E9BE84,#C98F52);box-shadow:0 8px 14px rgba(60,40,20,.3)}
+.shelf img{width:82%;margin:0 auto;height:auto;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1);position:relative;z-index:1}
+.shelf img:hover{transform:rotate(-3deg) scale(1.07)}
+@media(max-width:700px){.shelf{grid-template-columns:repeat(4,1fr);padding:0 10px;margin-inline:12px}.shelf img:nth-child(n+5){display:none}.green .card{margin:0 0;padding:22px 20px}}
+</style>
+<section class="green">
+  <div class="wrap"><div class="card"><h2>Your greenhouse fills up as you work</h2>
+  <p class="lead">24 plants to grow, four from every world. Put them on your desk, or leave them here to visit. They never die, even if you take a week off.</p></div></div>
+  <div class="shelf" data-plants="happy-daisy dj-cactus gear-bloom roma-rose moon-snapper pink-peony"></div>
+  <div class="shelf" data-plants="strawberry-pal kettle-ivy lemon-tree planet-poppy bulb-tulip plum-blossom"></div>
 </section>
 
-<section class="section section-band" id="features">
-  <div class="section-head">
-    <h2>Everything you need for a cozy focus session.</h2>
+<style>
+.worlds{padding:92px 0 84px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 26px;margin-top:40px}
+.w img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:20px;box-shadow:0 10px 24px rgba(80,40,10,.22);transition:transform .25s}
+.w:hover img{transform:translateY(-4px) rotate(-.6deg)}
+.w div{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px}
+.w h3{margin-right:auto}
+.w b{font-weight:800;color:var(--soft)}
+.w b.free{color:#2C6B3B}
+.w a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--caramel);text-underline-offset:4px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:26px}.worlds{padding:64px 0}}
+</style>
+<section class="worlds" id="worlds"><div class="wrap">
+  <h2>Six worlds, each with its own mood</h2>
+  <p class="lead">Two are free. The other four are $2.99 each. Every world has its own desk, stickers, music and plants.</p>
+  <div class="grid">
+    <article class="w"><img loading="lazy" src="images/world-cozykawaii.webp" alt="Cozy Kawaii: a sunny pink desk with a reading capybara" width="1120" height="700"/><div><h3>Cozy Kawaii</h3><b class="free">Free</b></div></article>
+    <article class="w"><img loading="lazy" src="images/world-lofi.webp" alt="Lo-Fi Night: a blue room with a rainy city window and a cat" width="1120" height="700"/><div><h3>Lo-Fi Night</h3><b class="free">Free</b></div></article>
+    <article class="w"><img loading="lazy" src="images/world-cafe.webp" alt="Café Morning: a warm café table with a croissant" width="1120" height="700"/><div><h3>Café Morning</h3><b>$2.99</b><a data-goatcounter-click="click-buy-cafe-morning" data-goatcounter-title="Clicked: buy Café Morning" href="https://doodleandy.gumroad.com/l/cafe-morning" target="_blank" rel="noopener">Get it</a></div></article>
+    <article class="w"><img loading="lazy" src="images/world-steampunk.webp" alt="Steampunk: brass pipes, a typewriter and a fish bowl" width="1120" height="700"/><div><h3>Steampunk</h3><b>$2.99</b><a data-goatcounter-click="click-buy-steampunk" data-goatcounter-title="Clicked: buy Steampunk" href="https://doodleandy.gumroad.com/l/steampunk" target="_blank" rel="noopener">Get it</a></div></article>
+    <article class="w"><img loading="lazy" src="images/world-spacecruiser.webp" alt="Space Cruiser: a starship cabin with a cat in a pod" width="1120" height="700"/><div><h3>Space Cruiser</h3><b>$2.99</b><a data-goatcounter-click="click-buy-space-cruiser" data-goatcounter-title="Clicked: buy Space Cruiser" href="https://doodleandy.gumroad.com/l/space-cruiser" target="_blank" rel="noopener">Get it</a></div></article>
+    <article class="w"><img loading="lazy" src="images/world-dynasty.webp" alt="Ancient Dynasty: a wooden study with lanterns and a moon window" width="1120" height="700"/><div><h3>Ancient Dynasty</h3><b>$2.99</b><a data-goatcounter-click="click-buy-ancient-dynasty" data-goatcounter-title="Clicked: buy Ancient Dynasty" href="https://doodleandy.gumroad.com/l/ancient-dynasty" target="_blank" rel="noopener">Get it</a></div></article>
   </div>
-  <div class="feature-row">
-    <div class="feature-mini">
-      <div class="feature-mini-name">⏱ Pomodoro Timer</div>
-      <div class="feature-mini-desc">A focus timer that shifts your world into calm, deep-work mode while it runs.</div>
-    </div>
-    <div class="feature-mini">
-      <div class="feature-mini-name">📝 Notes, To-Dos & Calendar</div>
-      <div class="feature-mini-desc">Sticky notes, to-do lists and a calendar, right on your desk where you can see them.</div>
-    </div>
-    <div class="feature-mini">
-      <div class="feature-mini-name">🎵 Relax & Unwind</div>
-      <div class="feature-mini-desc">Calming music and cute stickers to make your space feel like yours.</div>
-    </div>
+</div></section>
+
+<style>
+.real{background:#FBCBD0;padding:84px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.three .pic{height:190px;display:flex;align-items:flex-end;justify-content:center;gap:0;margin-bottom:18px}
+.three .pic img{max-height:100%;width:auto;height:auto;filter:drop-shadow(0 6px 8px rgba(80,30,30,.22))}
+.three{text-align:center}.three p{margin:6px auto 0;max-width:330px}.real h2{text-align:center}
+@media(max-width:800px){.three{grid-template-columns:1fr;gap:44px;text-align:center}.real{padding:64px 0}.three p{max-width:420px;margin-inline:auto}}
+</style>
+<section class="real"><div class="wrap">
+  <h2>It's cute, and it gets the work done</h2>
+  <div class="three">
+    <div><div class="pic"><img loading="lazy" src="images/notes.webp" alt="" width="640" height="420"/></div>
+      <h3>Notes, to-dos and a calendar</h3><p>They sit right on your desk, so you see them while you work.</p></div>
+    <div><div class="pic"><img loading="lazy" src="images/n-headphones.webp" alt="" style="height:140px"/></div>
+      <h3>Calm music and rain</h3><p>Mix in rain, a fireplace or the ocean. Or play your own songs.</p></div>
+    <div><div class="pic"><img loading="lazy" src="images/laptop.webp" alt="" style="height:176px"/></div>
+      <h3>Nothing to install</h3><p>It opens in your browser. Your desk is saved on your own device, and you can keep a backup file.</p></div>
   </div>
+</div></section>
+
+<style>
+.fans{background:#FBCBD0;padding:0 24px 84px}
+.fans figure{max-width:720px;margin:0 auto;padding:30px 34px;border-radius:28px;background:#FFFBF2;text-align:center}
+.fans blockquote{margin:0 0 12px;font:600 clamp(20px,2.2vw,26px)/1.3 DynaPuff,sans-serif;text-wrap:balance}
+</style>
+<section class="fans">
+  <figure><blockquote>"I love the lo-fi music in the background. The app definitely feels cozy!"</blockquote><figcaption>Bruce G., CozyDesk customer</figcaption></figure>
 </section>
 
-<section class="section section-band">
-  <div class="section-head">
-    <h2>People are actually enjoying work again.</h2>
+<style>
+.price{padding:88px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px}
+.two>div{padding:34px;border-radius:28px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.two .a{background:#DDEFD3}.two .b{background:#FFDF9E}
+.two strong{font:700 44px/1 DynaPuff,sans-serif}
+.two .go{margin-top:auto}.two p{margin-bottom:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.price{padding:64px 0}.two>div{padding:26px}}
+</style>
+<section class="price" id="pricing"><div class="wrap">
+  <h2>Start free. Pay once if you want more.</h2>
+  <div class="two">
+    <div class="a"><h3>Two worlds and all the plants</h3><strong>Free</strong><p>Cozy Kawaii and Lo-Fi Night, with the timer, notes, music, Mugzy and the whole greenhouse.</p>
+      <a class="go" href="https://app.cozydesk.app" target="_blank" rel="noopener" data-goatcounter-click="click-open-app-pricing" data-goatcounter-title="Clicked: Open CozyDesk (pricing)">Open CozyDesk</a></div>
+    <div class="b"><h3>All-Access: every world</h3><strong>$10.99</strong><p>Café Morning, Steampunk, Space Cruiser and Ancient Dynasty. Buy once, they're all yours.</p>
+      <a class="go" href="https://doodleandy.gumroad.com/l/all-access" target="_blank" rel="noopener" data-goatcounter-click="click-buy-all-access" data-goatcounter-title="Clicked: buy All-Access">Get all the worlds</a></div>
   </div>
-  <div class="testi-grid">
-    <div class="testi-card">
-      <div class="testi-quote">It's so cute and it's a perfect way to start my working day!</div>
-      <div class="testi-who">Shirley L. <span>· Content Creator</span></div>
-    </div>
-    <div class="testi-card">
-      <div class="testi-quote">I love the lo-fi music in the background. The app definitely feels cozy!</div>
-      <div class="testi-who">Bruce G. <span>· Product Reviewer</span></div>
-    </div>
-  </div>
-</section>
+</div></section>
 
-<section class="section">
-  <p class="indie">Built with ☕ by Andrew Grow AKA DoodleAndy, indie creator.</p>
-</section>
+<style>
+.end{background:#5A2C14;color:#FFF1D6;padding:70px 0 0;overflow:hidden}
+.end .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.end .btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:26px 0 70px}
+.end .wrap>img{justify-self:center;width:min(400px,86%);height:auto;align-self:end;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+footer{background:#3A1C0C;color:#F0D9BC;padding:34px 0 40px;font-size:15px}
+footer .wrap{display:grid;gap:10px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.end .wrap{grid-template-columns:1fr;text-align:center}.end .btns{justify-content:center;margin-bottom:26px}.end .lead{margin-inline:auto}}
+</style>
+<section class="end"><div class="wrap">
+  <div><h2>Come sit with Mugzy</h2><p class="lead">It's free, and there's nothing to sign up for.</p>
+    <div class="btns"><a class="go" href="https://app.cozydesk.app" target="_blank" rel="noopener" data-goatcounter-click="click-open-app-bottom" data-goatcounter-title="Clicked: Open CozyDesk free (bottom)">Open CozyDesk free</a>
+    <a class="plain on-phone" href="mailto:?subject=Open%20CozyDesk%20on%20my%20computer&body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fapp.cozydesk.app" data-goatcounter-click="click-email-link-bottom" data-goatcounter-title="Clicked: Email me the link (bottom)">Email me the link for my computer</a></div></div>
+  <img loading="lazy" src="images/mugzy-reading.webp" alt="Mugzy reading in his armchair" width="640" height="684"/>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <img src="images/logo-stacked.svg" alt="CozyDesk" width="195" height="120" loading="lazy" style="margin:0 0 6px -6px"/>
+  <nav><a href="https://cozydesk.app/legal/terms.html" target="_blank" rel="noopener">Terms</a><a href="https://cozydesk.app/legal/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="https://cozydesk.app/legal/refund.html" target="_blank" rel="noopener">Refund</a><a href="mailto:cozydesksupport@gmail.com">cozydesksupport@gmail.com</a></nav>
+  <p>Made by <a href="https://andrewgrow.com" target="_blank" rel="noopener">Andrew Grow</a>, also known as DoodleAndy. The artwork was made with AI tools. Andy picked every piece and fixed some up in Procreate.</p>
+</div></footer>
 
-<section class="section section-band" id="pricing">
-  <div class="section-head">
-    <h2>Simple pricing.</h2>
-  </div>
-  <div class="pricing-grid">
-    <div class="price-card highlight">
-      <div class="price-title">Free Forever</div>
-      <div class="price-sub">Cozy Kawaii and Lo-Fi Night are free to use, always. No account needed.</div>
-    </div>
-    <div class="price-card">
-      <div class="price-title">All-Access: $10.99</div>
-      <div class="price-sub">Café Morning, Steampunk, Space Cruiser and Ancient Dynasty. Pay once, they're all yours.</div>
-      <a class="btn-ghost" style="margin-top:1rem" data-goatcounter-click="click-buy-all-access" data-goatcounter-title="Clicked: buy All-Access" href="https://doodleandy.gumroad.com/l/all-access" target="_blank" rel="noopener">Get all the worlds</a>
-    </div>
-  </div>
-</section>
+<script>
+{
+// At the top of the page the logo hangs over the edge. Once you scroll it tucks into the bar.
+const tuck=()=>document.documentElement.classList.toggle('scrolled',scrollY>30);
+addEventListener('scroll',tuck,{passive:true});tuck();
+const $=(q)=>document.querySelector(q), desk=$('#desk'), mugzy=$('#mugzy'), bubble=$('#bubble');
+// [picture, x, y, width] on a computer, then [x, y, width] on a phone (none = not shown there)
+const DAY=[['lights',-172,-10,344,-60,-5,150],['window',-690,150,310],['flowers',-462,280,98],['hanging',470,-8,206,112,-4,78],
+ ['succulent',-694,438,132],['capybara',-548,470,256,-190,476,146],['boba',-272,420,132,-42,452,78],['laptop',-168,416,344],['cupcake',214,566,118],['plant-strawberry-pal',566,474,118]];
+const NIGHT=[['n-lights',-230,-2,460,-70,-3,170],['n-window',-704,164,340],['n-cat',-536,272,152,-192,512,140],['n-hanging',480,-8,96,140,-4,46],
+ ['n-headphones',-676,560,146],['n-noodles',-500,520,118],['n-lamp',-332,404,132,-46,452,80],['n-computer',-172,416,336],['n-coffee',230,560,92],['plant-dj-cactus',566,474,118]];
+const put=(list,cls)=>list.map(([n,x,y,w,px,py,pw])=>`<div class="s take ${cls}${pw?' p':''}" style="--cx:${x};--cy:${y};--cw:${w};--px:${px};--py:${py};--pw:${pw}"><img ${cls==='d'?'':'data-'}src="images/${n}.webp" alt="" draggable="false"/></div>`).join('');
+$('#things').innerHTML=put(DAY,'d')+put(NIGHT,'n');
+document.querySelectorAll('.shelf').forEach(s=>{s.innerHTML=s.dataset.plants.split(' ').map(p=>`<img loading="lazy" src="images/plant-${p}.webp" alt="" width="300" height="440"/>`).join('')});
 
-<section class="cta-band">
-  <h2>Ready to build your cozy desk?</h2>
-  <div class="hero-cta-row on-computer">
-    <a href="https://app.cozydesk.app" class="btn-primary btn-hero" data-goatcounter-click="click-open-app-bottom" data-goatcounter-title="Clicked: Open CozyDesk free (bottom)" target="_blank" rel="noopener">Open CozyDesk free</a>
-  </div>
-  <div class="hero-cta-row on-phone">
-    <a href="mailto:?subject=Open%20CozyDesk%20on%20my%20computer&body=Open%20this%20on%20your%20computer%3A%20https%3A%2F%2Fapp.cozydesk.app" class="btn-primary btn-hero" data-goatcounter-click="click-email-link-bottom" data-goatcounter-title="Clicked: Email me the link (bottom)">Email me the link</a>
-  </div>
-</section>
+let quiet;
+const act=(cls,words,ms=3200)=>{mugzy.className='mug '+cls;if(words)bubble.textContent=words;clearTimeout(quiet);quiet=setTimeout(()=>{mugzy.className='mug'},ms)};
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+act('waves',mouse?"Hi, I'm Mugzy! You can move things here.":"Hi, I'm Mugzy! Tap me.",5200);
+const tick=(id,words)=>{const b=$(id);if(b.checked)return false;b.checked=true;react(words);return true};
+const react=(words)=>{const left=['#t-move','#t-mugzy'].filter(i=>!$(i).checked).length;
+  if($('#t-open').checked)act('joy','See you at your desk!');
+  else if(!left)act('joy','Look at you go! Your own desk is one click away.',4500);
+  else act('joy',words)};
+document.querySelectorAll('.todo input').forEach(i=>i.addEventListener('change',()=>{if(i.checked)react('One down!')}));
+document.querySelectorAll('a[href="https://app.cozydesk.app"]').forEach(a=>a.addEventListener('click',()=>tick('#t-open')));
+mugzy.addEventListener('click',()=>{if(!tick('#t-mugzy','Hee hee! Nice to meet you.'))act('joy',['That tickles!','I like it here.','Ready when you are.'][Math.floor(Math.random()*3)])});
 
-<footer>
-  <div class="footer-row">
-    <div class="footer-links">
-      <a href="https://cozydesk.app/legal/terms.html" target="_blank" rel="noopener">Terms</a>
-      <a href="https://cozydesk.app/legal/privacy.html" target="_blank" rel="noopener">Privacy</a>
-      <a href="https://cozydesk.app/legal/refund.html" target="_blank" rel="noopener">Refund</a>
-    </div>
-    <div class="credit">Built by <a href="https://andrewgrow.com" target="_blank">Andrew Grow</a></div>
-  </div>
-  <div class="footer-contact">The artwork in CozyDesk was made with AI tools, then checked by hand and finished in Procreate.</div>
-  <div class="footer-contact">Questions or comments? <a href="mailto:cozydesksupport@gmail.com">cozydesksupport@gmail.com</a></div>
-</footer>
+// Move things with a mouse. On a touch screen a tap makes them wiggle, so the page still scrolls.
+let z=10;
+$('#things').addEventListener('pointerdown',e=>{
+  const s=e.target.closest('.take');if(!s)return;
+  if(e.pointerType==='touch'){s.classList.remove('hop');void s.offsetWidth;s.classList.add('hop');return}
+  if(e.button)return;
+  e.preventDefault();s.setPointerCapture(e.pointerId);s.classList.add('held');s.style.zIndex=Math.min(++z,900);
+  const [ox,oy]=(s.dataset.at||'0 0').split(' ').map(Number),x0=e.clientX,y0=e.clientY,r=s.getBoundingClientRect(),d=desk.getBoundingClientRect();let far=0;
+  const move=m=>{const dx=Math.max(d.left-r.left-r.width/2,Math.min(d.right-r.right+r.width/2,m.clientX-x0)),dy=Math.max(d.top-r.top-r.height/3,Math.min(d.bottom-r.bottom+r.height/3,m.clientY-y0));
+    far=Math.max(far,Math.hypot(dx,dy));s.dataset.at=`${ox+dx} ${oy+dy}`;s.style.translate=`${ox+dx}px ${oy+dy}px`};
+  const drop=()=>{s.classList.remove('held');s.removeEventListener('pointermove',move);s.removeEventListener('pointerup',drop);s.removeEventListener('pointercancel',drop);
+    if(far>12)tick('#t-move','Ooh, looks good there.');else{s.classList.remove('hop');void s.offsetWidth;s.classList.add('hop')}};
+  s.addEventListener('pointermove',move);s.addEventListener('pointerup',drop);s.addEventListener('pointercancel',drop);
+});
+addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.hop');if(s)setTimeout(()=>s.classList.remove('hop'),520)});
+
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>{
+  const night=b.dataset.world==='night';
+  desk.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+  desk.classList.toggle('is-night',night);
+  document.querySelectorAll('.pick button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  act('waves',night?'Ooh, a rainy night.':'Good morning!');
+}));
+
+// The film only loads and plays when you can see it. Not at all if you asked for less movement: then you get the picture with controls.
+const film=$('#film');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)film.controls=true;
+else new IntersectionObserver(([e])=>{if(e.isIntersecting)film.play().catch(()=>{film.controls=true});else film.pause()},{threshold:.25}).observe(film);
+}
+</script>
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}</style>
 <!-- Visitor counts (no cookies): https://cozydesk.goatcounter.com -->
 <script data-goatcounter="https://cozydesk.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
